@@ -1,6 +1,6 @@
-## The Shopping flow system design.
+## The Shopping flow API design.
 
-### So for the RESTful API we should have resources by following.
+### For the APIs we should have resources by following.
 1. Products
 2. Baskets
 3. Payments
@@ -21,7 +21,7 @@
 
 
 
-### For the work flow we have to follow the step like below.
+### Shopping flow Steps
 0. User login
    
     First of all we have to login to identify the user. then we can know who is using the system.
@@ -124,6 +124,8 @@ Response
    
 ### <a name="add-to-basket">POST /api/baskets</a>
 
+Body
+
 ```json  
 {
    "productId": 1,
@@ -207,6 +209,9 @@ Response
 
 
  ### <a name="new-order">POST /api/orders</a>
+
+Body
+
 ```json
  {
     "paymentMethod": "credit-card",
@@ -225,6 +230,9 @@ Response
     And then the user can see the order detail that they created from the previous step.
     
 ### <a name="order-detail">GET /api/orders/{id}</a>
+
+Response
+
 ```json
  {
     "id": 1,
