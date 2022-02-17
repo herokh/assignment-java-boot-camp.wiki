@@ -22,7 +22,7 @@
 
 
 ### Shopping flow Steps
-0. User login
+1. User login
    
     First of all we have to login to identify the user. then we can know who is using the system.
 
@@ -133,7 +133,7 @@ Body
 }
 ```
 
-7. Show data in basket
+6. Show data in basket
    And then the user can list all products that contains in thier basket
    
 ### <a name="all-products-basket">GET /api/baskets</a>
@@ -168,15 +168,15 @@ Response
 }
 ```
 
-9. Checkout
+7. Checkout
    This part the user just continue to next step to add their address for shipping and payment method
 
 
-10. Shipping
+8. Shipping
     For the technical part we can get the user address by user id in the token. so we don't need to provide the endpoint for them
 
 
-11. Payment
+9. Payment
     This part we provide the list of payment methods for the user. if it is credit card we have to validate the card info as well. in this case we have 3 methods (credit card, cash on delivery and direct debit)
 
 
@@ -204,7 +204,7 @@ Response
  ]
  ```
 
-12. Confirm to order
+10. Confirm to order
     When everything is ready. we will create a new order for them
 
 
@@ -226,7 +226,7 @@ Body
 ```
 
 
-13. Summary
+11. Summary
     And then the user can see the order detail that they created from the previous step.
     
 ### <a name="order-detail">GET /api/orders/{id}</a>
