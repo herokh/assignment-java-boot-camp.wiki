@@ -142,7 +142,7 @@ Response
 
 ```json
 {
-   "totalBaskets": 1,
+   "totalItems": 1,
    "totalAmount": 28900,
    "totalNetAmount": 28900,
    "result": [
