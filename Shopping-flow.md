@@ -6,6 +6,7 @@
 3. Payments
 4. Orders
 5. Users
+6. Merchants
 
 ### APIs
 | Method | Url                | Description                            | Go to reference               | 
@@ -13,11 +14,11 @@
 | POST   | /api/auth/signin   | Log in                                 | [Click](#login)               |
 | GET    | /api/products      | List all products                      | [Click](#all-products)        |
 | GET    | /api/products/{id} | Display product detail                 | [Click](#product-detail)      |
-| POST   | /api/baskets       | Add a product into the basket          | [Click](#add-to-basket)       |
-| GET    | /api/baskets       | List all products in the user's basket | [Click](#all-products-basket) |
-| GET    | /api/payments      | List all payment methods               | [Click](#all-payments)        |
-| POST   | /api/orders        | Create a new order                     | [Click](#new-order)           |
-| GET    | /api/orders/{id}   | Display order detail                   | [Click](#order-detail)        | 
+| POST   | /api/secure/baskets       | Add a product into the basket          | [Click](#add-to-basket)       |
+| GET    | /api/secure/baskets       | List all products in the user's basket | [Click](#all-products-basket) |
+| GET    | /api/secure/payments      | List all payment methods               | [Click](#all-payments)        |
+| POST   | /api/secure/orders        | Create a new order                     | [Click](#new-order)           |
+| GET    | /api/secure/orders/{id}   | Display order detail                   | [Click](#order-detail)        | 
 
 
 
@@ -41,7 +42,7 @@ Response
 
 ```json
 {
-   "expired": "2022-03-01 22:33",
+   "expiredDate": "2022-03-01 22:33",
    "token": "ABC"
 }
 ```
@@ -57,7 +58,8 @@ Response
 {
    "page": 1,
    "pageSize": 50,
-   "totalPages": 350,
+   "totalPages": 2,
+   "totalItems": 100,
    "result": [
       {
          "id": 1,
@@ -91,29 +93,23 @@ Response
 Response
 ```json
 {
-   "id": 1,
-   "name": "Adidas",
-   "imageUrl": "https://picsum.photos/id/237/200/300",
-   "imageThumbnailUrls": [
-      "https://picsum.photos/id/237/200/300",
-      "https://picsum.photos/id/237/200/300",
-      "https://picsum.photos/id/237/200/300",
-      "https://picsum.photos/id/237/200/300",
-      "https://picsum.photos/id/237/200/300"
-   ],
-   "price": 39900,
-   "netPrice": 28900,
-   "rating": 4.5,
-   "totalReviewer": 10,
-   "promotionEndDate": "2018-02-25",
-   "brand": {
-      "id": 1,
-      "name": "Poca Shoes"
-   },
-   "category": {
-      "id": 1,
-      "name": "สุภาพบุรุษ"
-   }
+    "promotionEndDate": null,
+    "price": 229.8554947476503,
+    "imageUrl": "https://images.com/product-1-main.png",
+    "imageThumbnailUrls": [],
+    "name": "Product 1",
+    "rating": 58.96629,
+    "netPrice": 183.88439579812024,
+    "id": 1,
+    "totalReviewer": 559078801,
+    "category": {
+        "name": "Category 1",
+        "id": 1
+    },
+    "brand": {
+        "name": "Brand 1",
+        "id": 1
+    }
 }
 ```
    
@@ -122,7 +118,7 @@ Response
 
    When the user add a product to basket we have to provide the endpoint to add them into the session
    
-### <a name="add-to-basket">POST /api/baskets</a>
+### <a name="add-to-basket">POST /api/secure/baskets</a>
 
 Body
 
@@ -136,35 +132,30 @@ Body
 6. Show data in basket
    And then the user can list all products that contains in thier basket
    
-### <a name="all-products-basket">GET /api/baskets</a>
+### <a name="all-products-basket">GET /api/secure/baskets</a>
 
 Response
 
 ```json
 {
-   "totalItems": 1,
-   "totalAmount": 28900,
-   "totalNetAmount": 28900,
-   "result": [
-      {
-         "productId": 1,
-         "name": "POCA",
-         "imageUrl": "https://picsum.photos/id/237/200/300",
-         "price": 39900,
-         "netPrice": 28900,
-         "quantity": 1,
-         "additionalInfos": [
-            {
-               "type": "size",
-               "value": "EU:40"
+    "totalItems": 3,
+    "totalAmount": 1685.4676290382217,
+    "totalNetAmount": 1348.3741032305775,
+    "basketItems": [
+        {
+            "productId": 1,
+            "name": "Product 1",
+            "imageUrl": "https://images.com/product-1-main.png",
+            "price": 561.8225430127405,
+            "netPrice": 449.45803441019245,
+            "quantity": 3,
+            "additionalInfos": [],
+            "brand": {
+                "id": 1,
+                "name": "Brand 1"
             }
-         ],
-         "brand": {
-            "id": 1,
-            "name": "Poca Shoes"
-         }
-      }
-   ]
+        }
+    ]
 }
 ```
 
@@ -180,7 +171,7 @@ Response
     This part we provide the list of payment methods for the user. if it is credit card we have to validate the card info as well. in this case we have 3 methods (credit card, cash on delivery and direct debit)
 
 
- ### <a name="all-payments">GET /api/payments</a>
+ ### <a name="all-payments">GET /api/secure/payments</a>
 
 Response
 
@@ -208,7 +199,7 @@ Response
     When everything is ready. we will create a new order for them
 
 
- ### <a name="new-order">POST /api/orders</a>
+ ### <a name="new-order">POST /api/secure/orders</a>
 
 Body
 
@@ -229,26 +220,26 @@ Body
 11. Summary
     And then the user can see the order detail that they created from the previous step.
     
-### <a name="order-detail">GET /api/orders/{id}</a>
+### <a name="order-detail">GET /api/secure/orders/{id}</a>
 
 Response
 
 ```json
  {
     "id": 1,
-    "invoiceNumber": 1234,
+    "invoiceNumber": "8754f38a-6d45-4fca-95f8-573b07dc96ce",
     "totalAmount": 399,
-    "payer": {
-       "name": "test test",
-       "tel": null
-    },
     "orderDateTime": "2018-02-25 23:33",
     "paymentExpiredDate": "2018-02-28 23:33",
-    "payee": {
-       "name": "test test",
-       "tel": "191"
-    },
-    "note": "test"
+    "note": "test",
+    "result": [
+        {
+            "id": 6,
+            "name": "Product 1",
+            "amount": 399,
+            "quantity": 1
+        }
+    ]
  }
 ```
 
