@@ -206,6 +206,7 @@ Body
 ```json
  {
     "paymentMethod": "credit-card",
+    "note": "test",
     "creditCard": {
        "cardNumber": "12345678",
        "cardName": "test",
